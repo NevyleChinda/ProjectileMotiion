@@ -13,8 +13,10 @@ public class ProjectileMotion {
         double initialVelocity = 0;
         double initialAngle = 0;
         final double GRAVITATION_CONSTANT = 9.81;
+        double height = 0;
+        double distance = 0;
 
-        // Iputs and Validtion
+        // ---INPUTS AND VALIDATION---
         boolean isValid = false;
         // velocity
 
@@ -55,16 +57,33 @@ public class ProjectileMotion {
                     input.next();
             }
         }
-        // processing
+        // --- PROCESSING ---
 
-        // total time of fligth
-        // to gt the total time of flight i need the vertical velocity component which is the sine of the initial velocity
+        // total time of flight signifies the projectile has already hit the ground
+        // to get the total time of flight i need the vertical velocity component which is the sine of the initial velocity
         // converting the angle to rad first
         double radians = Math.toRadians(initialAngle);
 
         // calculating time of flight using the formula
         double timeOfFlight = ( 2 * initialVelocity * Math.sin(radians)) / GRAVITATION_CONSTANT;
         
+        // calculating distance and height
+        for (double time = 0; time < timeOfFlight; time++) {
+            // distance
+             distance = (initialVelocity * Math.cos(radians)) * time;
+            // height
+            height = (initialVelocity * Math.sin(radians)) * time - 0.5*GRAVITATION_CONSTANT*time*time;
+
+            System.out.println("At time " + time + "s the projectile is " + distance + "m away from the ground " );
+            System.out.println("and " + height + "m off the ground. ");
+
+        }
+
+        // --- OUTPUT ---
+
+        System.out.println("The projectile travelled a total distance of " + distance + "m");
+
+        System.out.println("Program ended...");
         
 
 
